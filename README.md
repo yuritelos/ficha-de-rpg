@@ -2,12 +2,12 @@
 
 Ficha de personagem que roda no navegador, com história, status, atributos, magias e rolagem de dados. Não precisa de instalação nem de conta: a ficha é salva em um arquivo `.json` que fica com você.
 
-![Ficha aberta na página de Lore](img/captura.png)
+![Ficha aberta na página de Lore](docs/img/captura.png)
 
 ## Como usar
 
 1. Baixe o projeto em **Code > Download ZIP** e extraia, ou clone o repositório.
-2. Abra o `index.html` no navegador.
+2. Abra o `docs/index.html` no navegador.
 3. Preencha a ficha e clique em **Baixar .json** para salvar.
 4. Para continuar depois, clique em **Abrir .json** ou arraste o arquivo para a página.
 
@@ -62,16 +62,16 @@ O projeto usa só HTML, CSS e JavaScript, sem dependências nem etapa de build.
 
 | Arquivo | O que faz |
 | --- | --- |
-| `index.html` | Estrutura da página |
-| `css/estilo.css` | Visual e cores dos temas |
-| `js/regras.js` | Atributos, testes, status, tipos de magia e efeitos |
-| `js/dados.js` | Rolagem de dados e bônus |
-| `js/ficha.js` | Formato da ficha, `.json` e rascunho |
-| `js/markdown.js` | Markdown dos capítulos |
-| `js/temas.js` | Lista e troca de temas |
-| `js/app.js` | Interface e botões |
+| `docs/index.html` | Estrutura da página |
+| `docs/css/estilo.css` | Visual e cores dos temas |
+| `docs/js/regras.js` | Atributos, testes, status, tipos de magia e efeitos |
+| `docs/js/dados.js` | Rolagem de dados e bônus |
+| `docs/js/ficha.js` | Formato da ficha, `.json` e rascunho |
+| `docs/js/markdown.js` | Markdown dos capítulos |
+| `docs/js/temas.js` | Lista e troca de temas |
+| `docs/js/app.js` | Interface e botões |
 
-Para adaptar a ficha ao seu sistema, comece por `js/regras.js`.
+Para adaptar a ficha ao seu sistema, comece por `docs/js/regras.js`.
 
 ## Licença
 
