@@ -1,0 +1,8 @@
+# Fichas pessoais baixadas do site
+ficha-*.json
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

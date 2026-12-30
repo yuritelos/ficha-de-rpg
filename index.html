@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha de RPG</title>
+  <meta name="description" content="Ficha de personagem com lore, status, atributos e criação de magias. Salva em arquivo .json.">
+  <link rel="icon" href="img/orbe.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/temas.js"></script>
+</head>
+<body>
+
+<header class="barra">
+  <h1>Ficha de RPG</h1>
+  <p id="situacao" class="situacao" role="status"></p>
+  <div id="temas" class="temas" role="group" aria-label="Tema de cores"></div>
+  <div class="barra-acoes">
+    <button type="button" class="botao" data-acao="nova">Nova</button>
+    <button type="button" class="botao" data-acao="abrir">Abrir .json</button>
+    <button type="button" class="botao botao-cheio" data-acao="baixar">Baixar .json</button>
+  </div>
+  <input type="file" id="arquivo-ficha" accept=".json,application/json" hidden>
+</header>
+
+<main class="ficha">
+
+  <aside class="lateral" aria-label="Personagem e atributos">
+    <div class="identidade">
+      <div class="identidade-campos">
+        <label>Nome <input type="text" data-campo="nome" maxlength="80" autocomplete="off"></label>
+        <label>Idade <input type="text" data-campo="idade" maxlength="20" autocomplete="off"></label>
+        <label>Level <input type="number" data-campo="level" min="0" max="9999"></label>
+      </div>
+      <div class="retrato">
+        <button type="button" id="retrato" data-acao="retrato"></button>
+        <button type="button" class="link" id="tirar-retrato" data-acao="tirar-retrato" hidden>Tirar imagem</button>
+      </div>
+      <input type="file" id="arquivo-retrato" accept="image/*" hidden>
+    </div>
+
+    <section class="atributos" aria-labelledby="t-atributos">
+      <h2 id="t-atributos">Atributos</h2>
+      <div id="lista-atributos"></div>
+      <div class="pontos">
+        <p id="pontos-restantes" role="status"></p>
+        <label>Total <input type="number" data-campo="atributos.pontos" min="0" max="20"></label>
+      </div>
+    </section>
+  </aside>
+
+  <div class="pilha" id="pilha" data-pagina="lore">
+    <nav aria-label="Páginas da ficha">
+      <button type="button" class="folha folha-lore" data-acao="pagina" data-pagina="lore"><span>Lore</span></button>
+      <button type="button" class="folha folha-status" data-acao="pagina" data-pagina="status"><span>Status</span></button>
+      <button type="button" class="folha folha-magias" data-acao="pagina" data-pagina="magias"><span>Magias</span></button>
+    </nav>
+
+    <!-- 1. Lore -->
+    <section class="pagina pagina-lore" id="pagina-lore" aria-labelledby="t-lore">
+      <div class="cabeca">
+        <h2 id="t-lore" tabindex="-1">Lore</h2>
+        <div class="alternar">
+          <button type="button" data-acao="aba-lore" data-aba="historia" aria-pressed="true">História</button>
+          <button type="button" data-acao="aba-lore" data-aba="personalidade" aria-pressed="false">Personalidade</button>
+        </div>
+      </div>
+
+      <div id="lore-historia" class="historia">
+        <div class="capitulos">
+          <ol id="lista-capitulos"></ol>
+          <button type="button" class="botao" data-acao="novo-capitulo">Novo capítulo</button>
+        </div>
+        <div id="capitulo" class="capitulo papel"></div>
+      </div>
+
+      <div id="lore-personalidade" class="personalidade" hidden></div>
+    </section>
+
+    <!-- 2. Status -->
+    <section class="pagina pagina-status" id="pagina-status" aria-labelledby="t-status" hidden>
+      <div class="cabeca">
+        <h2 id="t-status" tabindex="-1">Status</h2>
+        <button type="button" class="botao" data-acao="novo-round">Novo round</button>
+      </div>
+      <div id="grade-status" class="grade-status"></div>
+    </section>
+
+    <!-- 3. Magias -->
+    <section class="pagina pagina-magias" id="pagina-magias" aria-labelledby="t-magias" data-aba="magias" hidden>
+      <h2 id="t-magias" class="so-leitor" tabindex="-1">Magias e efeitos</h2>
+      <div class="abas">
+        <button type="button" class="aba-magias" data-acao="aba-magias" data-aba="magias" aria-pressed="true">Magias</button>
+        <button type="button" class="aba-efeitos" data-acao="aba-magias" data-aba="efeitos" aria-pressed="false">Efeitos</button>
+      </div>
+      <div class="magias-corpo" id="corpo-magias">
+        <button type="button" class="botao botao-cheio" data-acao="nova-magia">Criar magia</button>
+        <h3>Magias aprendidas</h3>
+        <div id="lista-magias" class="cartas"></div>
+      </div>
+      <div class="magias-corpo" id="corpo-efeitos" hidden>
+        <button type="button" class="botao botao-cheio" data-acao="novo-efeito">Criar efeito próprio</button>
+        <h3>Efeitos próprios</h3>
+        <div id="lista-efeitos-proprios" class="cartas"></div>
+        <h3>Efeitos normais</h3>
+        <dl id="lista-efeitos-normais" class="efeitos-normais"></dl>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Resultado das rolagens -->
+<aside id="resultado" class="resultado" role="status" hidden></aside>
+<p id="aviso" class="aviso" role="alert" hidden></p>
+
+<!-- Criar / editar magia -->
+<dialog id="dlg-magia" aria-labelledby="t-dlg-magia">
+  <form method="dialog" id="form-magia">
+    <h2 id="t-dlg-magia">Criar magia</h2>
+
+    <label>Nome <input name="nome" type="text" required maxlength="80" autocomplete="off"></label>
+
+    <fieldset>
+      <legend>Tipo <small>marque mais de um para magia composta</small></legend>
+      <div class="chips" id="form-tipos"></div>
+    </fieldset>
+
+    <div class="par">
+      <label>Descrição visual <textarea name="visual" rows="4" placeholder="Como a magia aparece"></textarea></label>
+      <label>Descrição do efeito <textarea name="efeito" rows="4" placeholder="O que a magia faz"></textarea></label>
+    </div>
+
+    <fieldset>
+      <legend>Efeitos</legend>
+      <div class="chips" id="form-efeitos"></div>
+      <button type="button" class="link" data-acao="novo-efeito">Criar efeito próprio</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Dados</legend>
+      <div class="trio">
+        <label>Fórmula <input name="formula" type="text" placeholder="2d12 + 1d20" autocomplete="off" aria-describedby="previa-dados"></label>
+        <label>Bônus fixo <input name="fixo" type="number" min="-999" max="999" value="0"></label>
+        <label>Bônus complementar <input name="complementar" type="number" min="0" max="999" value="0"></label>
+      </div>
+      <p id="previa-dados" class="previa" role="status"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Uso</legend>
+      <div class="trio">
+        <label>Custo de mana <input name="custo" type="number" min="0" max="9999" value="0"></label>
+        <label>Limite de usos <input name="limite" type="number" min="0" max="999" value="0" aria-describedby="nota-limite"></label>
+        <label>A cada <select name="periodo" id="form-periodo"></select></label>
+      </div>
+      <p id="nota-limite" class="previa">Limite 0 significa sem limite.</p>
+      <label>Restrição de uso <input name="restricao" type="text" maxlength="300" placeholder="Ex.: só funciona à noite" autocomplete="off"></label>
+    </fieldset>
+
+    <div class="dlg-acoes">
+      <button type="button" class="botao" data-acao="fechar-dialogo">Cancelar</button>
+      <button type="submit" class="botao botao-cheio">Salvar magia</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Criar / editar efeito -->
+<dialog id="dlg-efeito" class="dlg-pequeno" aria-labelledby="t-dlg-efeito">
+  <form method="dialog" id="form-efeito">
+    <h2 id="t-dlg-efeito">Criar efeito</h2>
+    <label>Nome <input name="nome" type="text" required maxlength="60" autocomplete="off"></label>
+    <label>O que acontece <textarea name="descricao" rows="4"></textarea></label>
+    <label>Duração <input name="duracao" type="text" maxlength="60" placeholder="Ex.: 2 rounds" autocomplete="off"></label>
+    <div class="dlg-acoes">
+      <button type="button" class="botao" data-acao="fechar-dialogo">Cancelar</button>
+      <button type="submit" class="botao botao-cheio">Salvar efeito</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/regras.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/markdown.js"></script>
+<script src="js/ficha.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
